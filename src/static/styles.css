@@ -16,6 +16,7 @@ body {
 }
 
 header {
+  position: relative;
   text-align: center;
   padding: 20px 0;
   margin-bottom: 30px;
@@ -24,8 +25,18 @@ header {
   border-radius: 5px;
 }
 
+header > div {
+  padding: 0 145px;
+}
+
 header h1 {
   margin-bottom: 10px;
+}
+
+.account-button {
+  position: absolute;
+  top: 16px;
+  right: 16px;
 }
 
 main {
@@ -192,9 +203,65 @@ button:hover {
   display: none;
 }
 
+[hidden] {
+  display: none !important;
+}
+
+dialog {
+  width: min(420px, calc(100% - 32px));
+  margin: auto;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.dialog-content {
+  position: relative;
+  padding: 24px;
+}
+
+.dialog-content h2 {
+  margin-bottom: 18px;
+  color: #1a237e;
+}
+
+.dialog-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 3px 10px;
+  font-size: 22px;
+}
+
+#teacher-status {
+  margin-bottom: 16px;
+}
+
+#login-message {
+  margin-top: 16px;
+  padding: 10px;
+  border-radius: 4px;
+}
+
 footer {
   text-align: center;
   margin-top: 30px;
   padding: 20px;
   color: #666;
+}
+
+@media (max-width: 520px) {
+  header > div {
+    padding: 36px 0 0;
+  }
+
+  .account-button {
+    top: 10px;
+    right: 10px;
+  }
 }
